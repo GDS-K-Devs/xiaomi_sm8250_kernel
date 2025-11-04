@@ -417,12 +417,12 @@ CHECK		= sparse
 CHECKFLAGS     := -D__linux__ -Dlinux -D__STDC__ -Dunix -D__unix__ \
 		  -Wbitwise -Wno-return-void -Wno-unknown-attribute $(CF)
 NOSTDINC_FLAGS  =
-CFLAGS_MODULE   =
+CFLAGS_MODULE   = -fPIC
 AFLAGS_MODULE   =
-LDFLAGS_MODULE  = --strip-debug
-CFLAGS_KERNEL	=
+LDFLAGS_MODULE  = --strip-debug -fPIC
+CFLAGS_KERNEL	= -fPIC
 AFLAGS_KERNEL	=
-LDFLAGS_vmlinux = --strip-debug
+LDFLAGS_vmlinux = --strip-debug -fPIC
 
 # Use USERINCLUDE when you must reference the UAPI directories only.
 USERINCLUDE    := \
@@ -446,13 +446,13 @@ KBUILD_CFLAGS   := -Wall -Wundef -Wstrict-prototypes -Wno-trigraphs \
 		   -fno-strict-aliasing -fno-common -fshort-wchar \
 		   -Werror-implicit-function-declaration \
 		   -Werror=return-type -Wno-format-security \
-		   -std=gnu89 -pipe
-KBUILD_CPPFLAGS := -D__KERNEL__
-KBUILD_AFLAGS_KERNEL :=
-KBUILD_CFLAGS_KERNEL :=
-KBUILD_AFLAGS_MODULE  := -DMODULE
-KBUILD_CFLAGS_MODULE  := -DMODULE
-KBUILD_LDFLAGS_MODULE := -T $(srctree)/scripts/module-common.lds $(if $(CONFIG_PROFILING),,-s)
+		   -std=gnu89 -pipe -fPIC
+KBUILD_CPPFLAGS := -D__KERNEL__ -fPIC
+KBUILD_AFLAGS_KERNEL := -fPIC
+KBUILD_CFLAGS_KERNEL := -fPIC
+KBUILD_AFLAGS_MODULE  := -DMODULE -fPIC
+KBUILD_CFLAGS_MODULE  := -DMODULE -fPIC
+KBUILD_LDFLAGS_MODULE := -T $(srctree)/scripts/module-common.lds -fPIC
 KBUILD_LDFLAGS :=
 GCC_PLUGINS_CFLAGS :=
 CLANG_FLAGS :=
