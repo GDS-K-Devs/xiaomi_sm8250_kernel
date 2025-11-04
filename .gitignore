@@ -142,3 +142,8 @@ kernel/configs/android-*.cfg
 out/
 build.sh
 dtbo_build.sh
+
+# sumob
+/kali-nethunter-kernel/*
+!/kali-nethunter-kernel/.git
+/kali-nethunter-kernel/
